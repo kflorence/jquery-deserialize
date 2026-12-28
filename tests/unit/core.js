@@ -85,3 +85,21 @@ test( "#37 Multiple select deserialization", function() {
 
 	expect( 2 );
 });
+
+test( "#43 Boolean checkbox values", function() {
+	var $fields = $( '<form><input type="checkbox" name="yes" value="true">' +
+			'<input type="checkbox" name="no" value="false">' +
+			'<input type="checkbox" name="other" value="true"></form>' ),
+		changes = [];
+
+	$fields.deserialize( { yes: true, no: false, other: false }, {
+		change: function( value ) {
+			changes.push( value );
+		}
+	});
+
+	ok( $fields.find( "[name=yes]" )[0].checked, "true matches the string true." );
+	ok( $fields.find( "[name=no]" )[0].checked, "false matches the string false." );
+	ok( !$fields.find( "[name=other]" )[0].checked, "false does not match the string true." );
+	deepEqual( changes, [ true, false ], "Change receives the original booleans." );
+});
