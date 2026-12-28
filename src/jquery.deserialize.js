@@ -224,7 +224,7 @@
       }
 
       $.each( fields, function( index, field ) {
-        if ( field.value == value ) {
+        if ( field.value == value || ( typeof value == "boolean" && field.value === String( value ) ) ) {
           field[ property ] = true;
           callback.call( field, value );
         }
